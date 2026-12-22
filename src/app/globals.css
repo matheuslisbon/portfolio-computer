@@ -1,26 +1,136 @@
 @import "tailwindcss";
+@import "./os.css";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/* Cores da interface. As da paisagem ficam em components/wallpaper/palettes.ts. */
+:root,
+[data-theme="nebula"] {
+  color-scheme: dark;
+  --bg: #07060f;
+  --fg: #f3f1ff;
+  --muted: #b9b5cf;
+  --accent: #b7a3ff;
+  --on-accent: #120b2e;
+  --surface: rgb(20 17 38 / 0.68);
+  --line: rgb(190 175 255 / 0.17);
+  --glow-a: rgb(108 76 255 / 0.34);
+  --glow-b: rgb(34 180 220 / 0.18);
+}
+
+[data-theme="aurora"] {
+  color-scheme: dark;
+  --bg: #03100e;
+  --fg: #eafff8;
+  --muted: #a3c4ba;
+  --accent: #5eeab5;
+  --on-accent: #022019;
+  --surface: rgb(8 32 28 / 0.68);
+  --line: rgb(130 240 205 / 0.17);
+  --glow-a: rgb(16 185 129 / 0.3);
+  --glow-b: rgb(120 200 40 / 0.14);
+}
+
+[data-theme="sunset"] {
+  color-scheme: dark;
+  --bg: #140809;
+  --fg: #fff3ec;
+  --muted: #d3b3a8;
+  --accent: #ffa37a;
+  --on-accent: #2b0d05;
+  --surface: rgb(42 19 20 / 0.68);
+  --line: rgb(255 180 150 / 0.17);
+  --glow-a: rgb(244 63 94 / 0.3);
+  --glow-b: rgb(251 146 60 / 0.22);
+}
+
+[data-theme="light"] {
+  color-scheme: light;
+  --bg: #f5f6fb;
+  --fg: #17142b;
+  --muted: #4d4963;
+  --accent: #5a34dd;
+  --on-accent: #ffffff;
+  --surface: rgb(255 255 255 / 0.76);
+  --line: rgb(60 40 130 / 0.16);
+  --glow-a: rgb(124 92 255 / 0.22);
+  --glow-b: rgb(34 180 220 / 0.2);
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
+  --color-bg: var(--bg);
+  --color-fg: var(--fg);
+  --color-muted: var(--muted);
+  --color-accent: var(--accent);
+  --color-on-accent: var(--on-accent);
+  --color-surface: var(--surface);
+  --color-line: var(--line);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@layer base {
+  html {
+    background: var(--bg);
+    color: var(--fg);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+  }
+
+  ::selection {
+    background: var(--accent);
+    color: var(--on-accent);
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* Fundo da tela enquanto a paisagem não carrega, ou sem WebGL. */
+@utility wallpaper {
+  background:
+    radial-gradient(45% 55% at 74% 30%, var(--glow-a), transparent 75%),
+    radial-gradient(42% 50% at 20% 85%, var(--glow-b), transparent 75%),
+    var(--bg);
+}
+
+/* O halo na cor do fundo separa o texto da paisagem. */
+@utility halo {
+  text-shadow: 0 0 14px var(--bg), 0 1px 3px var(--bg);
+}
+
+/* Entrada em CSS, sem esperar o JavaScript. */
+@utility rise {
+  animation: rise 0.8s cubic-bezier(0.16, 1, 0.3, 1) var(--delay, 0s) backwards;
+}
+
+@utility rise-word {
+  animation: rise-word 1s cubic-bezier(0.16, 1, 0.3, 1) var(--delay, 0s) backwards;
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    translate: 0 1.5rem;
+  }
+}
+
+@keyframes rise-word {
+  from {
+    translate: 0 110%;
+  }
+}
+
+/* Troca de tema: o tema novo abre em círculo a partir do botão clicado. */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    animation: none !important;
+    transition: none !important;
+  }
 }
