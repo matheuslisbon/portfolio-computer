@@ -104,7 +104,7 @@ export const en: Content = {
     contactText: "To reach me, send an email or a message on LinkedIn.",
     themeLabel: "Theme",
     languageLabel: "Language",
-    themes: { nebula: "Nebula", aurora: "Aurora", sunset: "Sunset", light: "Light" },
+    themes: { nebula: "Nebula", aurora: "Aurora", sunset: "Sunset", black: "Black", light: "Light" },
     appsLabel: "Desktop",
     taskbarLabel: "Taskbar",
     showDesktop: "Show desktop",

@@ -177,7 +177,7 @@ export const fragmentShader = /* glsl */ `#version 300 es
     sky += mix(orb, vec3(1.0), 0.6) * meteor(uv, aspect) * levels.x;
 
     // Aurora: cortinas de luz com raios verticais
-    for (int i = 0; i < 3; i++) {
+    for (int i = 0; i < 3 && levels.y > 0.001; i++) {
       float n = float(i);
       float x = uv.x * (1.1 + n * 0.35) + n * 7.0;
       float base = 0.58 + n * 0.09 + 0.09 * sin(x * 1.7 + time * 0.09 + n) + 0.05 * sin(x * 4.1 - time * 0.13);
@@ -227,6 +227,11 @@ export const fragmentShader = /* glsl */ `#version 300 es
       height -= (1.0 - risen) * (0.3 + 0.25 * depth);
       float under = height - uv.y;
 
+      float mask = smoothstep(-pixel, pixel, under);
+      if (i >= 4) mask = max(mask, pines(vec2(x, uv.y), height, mix(46.0, 26.0, depth * 5.0 - 4.0), n * 11.0));
+      // Acima da montanha não há rocha: pula a parte cara.
+      if (mask <= 0.0) continue;
+
       vec3 rock = mix(far, near, pow(depth, 0.75));
       // Encostas viradas para o astro recebem luz.
       // O deslocamento com a altura desenha esporões na diagonal, e não listras.
@@ -243,8 +248,6 @@ export const fragmentShader = /* glsl */ `#version 300 es
       float fog = fbm2(vec2(x * 2.4 - time * 0.035 * (1.0 + n * 0.5), uv.y * 5.0 + n));
       rock = mix(rock, mix(horizon, far, 0.35), (1.0 - depth) * smoothstep(0.02, 0.24, under) * (0.45 + 0.5 * fog));
 
-      float mask = smoothstep(-pixel, pixel, under);
-      if (i >= 4) mask = max(mask, pines(vec2(x, uv.y), height, mix(46.0, 26.0, depth * 5.0 - 4.0), n * 11.0));
       scene = mix(scene, rock, mask);
     }
 

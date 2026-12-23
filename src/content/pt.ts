@@ -104,7 +104,7 @@ export const pt: Content = {
     contactText: "Para falar comigo, mande um e‑mail ou uma mensagem no LinkedIn.",
     themeLabel: "Tema",
     languageLabel: "Idioma",
-    themes: { nebula: "Nebulosa", aurora: "Aurora", sunset: "Pôr do sol", light: "Claro" },
+    themes: { nebula: "Nebulosa", aurora: "Aurora", sunset: "Pôr do sol", black: "Preto", light: "Claro" },
     appsLabel: "Área de trabalho",
     taskbarLabel: "Barra de tarefas",
     showDesktop: "Mostrar a área de trabalho",

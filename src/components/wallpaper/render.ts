@@ -30,6 +30,10 @@ function createProgram(gl: WebGL2RenderingContext) {
 }
 
 const INTRO_SECONDS = 2.8;
+/** A paisagem anda devagar: 30 quadros por segundo bastam. A folga de 4 ms absorve a variação do monitor. */
+const FRAME_MS = 1000 / 30 - 4;
+/** Teto de pixels desenhados (cerca de 1520x855); o navegador amplia o resto. */
+const MAX_PIXELS = 1_300_000;
 
 type State = { theme: ThemeId; pan: number };
 
@@ -88,7 +92,8 @@ export function startWallpaper(canvas: HTMLCanvasElement, initial: State) {
 
   const resize = () => {
     // A paisagem é suave: resolução acima disso custa caro e não aparece.
-    const ratio = Math.min(window.devicePixelRatio, 1.5) * quality;
+    const area = Math.max(1, canvas.clientWidth * canvas.clientHeight);
+    const ratio = Math.min(window.devicePixelRatio, 1.5, Math.sqrt(MAX_PIXELS / area)) * quality;
     canvas.width = Math.max(1, Math.round(canvas.clientWidth * ratio));
     canvas.height = Math.max(1, Math.round(canvas.clientHeight * ratio));
     gl.viewport(0, 0, canvas.width, canvas.height);
@@ -104,7 +109,7 @@ export function startWallpaper(canvas: HTMLCanvasElement, initial: State) {
 
   /** Em computador lento, troca nitidez por fluidez. */
   const adapt = (elapsed: number) => {
-    slowFrames = elapsed > 0.04 ? slowFrames + 1 : Math.max(0, slowFrames - 1);
+    slowFrames = elapsed > 0.045 ? slowFrames + 1 : Math.max(0, slowFrames - 1);
     if (slowFrames < 12 || quality <= 0.35) return;
     slowFrames = 0;
     quality *= 0.7;
@@ -112,6 +117,10 @@ export function startWallpaper(canvas: HTMLCanvasElement, initial: State) {
   };
 
   const loop = (now: number) => {
+    if (now - last < FRAME_MS) {
+      frame = requestAnimationFrame(loop);
+      return;
+    }
     // O relógio do quadro pode estar um pouco antes de performance.now().
     const elapsed = Math.max(now - last, 0) / 1000;
     const delta = Math.min(elapsed, 0.1);

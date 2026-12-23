@@ -453,6 +453,11 @@
     cursor: pointer;
     transition: color 0.15s;
 
+    /* Com número ímpar de temas, o último ocupa a linha toda. */
+    &:last-child:nth-child(odd) {
+      grid-column: 1 / -1;
+    }
+
     &:hover,
     &[aria-pressed="true"] {
       color: var(--fg);

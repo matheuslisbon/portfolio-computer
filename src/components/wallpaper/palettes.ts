@@ -46,6 +46,18 @@ export const palettes: Record<ThemeId, Palette> = {
     },
     levels: { stars: 0.35, aurora: 0, planet: 0, glow: 0.8, birds: 1, fireflies: 0.5 },
   },
+  black: {
+    colors: {
+      top: "#000000",
+      middle: "#050505",
+      horizon: "#242424",
+      orb: "#e8e8e8",
+      far: "#1c1c1c",
+      near: "#000000",
+      aurora: "#ffffff",
+    },
+    levels: { stars: 0.8, aurora: 0, planet: 0, glow: 0.12, birds: 0, fireflies: 0 },
+  },
   light: {
     colors: {
       top: "#c3d3f7",
